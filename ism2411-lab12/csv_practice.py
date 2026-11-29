@@ -41,3 +41,31 @@ for product, price_text, quantity_text in raw_orders:
     print(f"{product}: {quantity} units × ${price:.2f} = ${order_total:.2f}")
 
 print(f"Total revenue: ${total_revenue:.2f}")
+
+# Exercise 5: Write orders over $100 to a new CSV
+written_count = 0
+with open("data/cleaned.csv", "w", newline="", encoding="utf-8") as cleaned_file:
+    writer = csv.writer(cleaned_file)
+    writer.writerow(["Product", "Price", "Qty", "Total"])
+    for product, price, quantity, order_total in orders:
+        if order_total > 100:
+            writer.writerow([product, f"{price:.2f}", quantity, f"{order_total:.2f}"])
+            written_count += 1
+
+print(f"Wrote {written_count} of {len(orders)} orders to data/cleaned.csv")
+
+# Exercise 6: Read fields by name with csv.DictReader
+# I would use csv.reader for a short file with a fixed column order or no header.
+# I would use csv.DictReader when named columns make the code easier to read.
+dict_reader_revenue = Decimal("0.00")
+with open(sales_path, newline="", encoding="utf-8") as sales_file:
+    reader = csv.DictReader(sales_file)
+    for row in reader:
+        product = row["product"]
+        price = Decimal(row["price"])
+        quantity = int(row["quantity"])
+        order_total = price * quantity
+        dict_reader_revenue += order_total
+        print(f"{product}: {quantity} units × ${price:.2f} = ${order_total:.2f}")
+
+print(f"DictReader total revenue: ${dict_reader_revenue:.2f}")
