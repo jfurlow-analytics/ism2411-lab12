@@ -69,3 +69,20 @@ with open(sales_path, newline="", encoding="utf-8") as sales_file:
         print(f"{product}: {quantity} units × ${price:.2f} = ${order_total:.2f}")
 
 print(f"DictReader total revenue: ${dict_reader_revenue:.2f}")
+
+# Exercise 7: Accumulate revenue by product and print it in alphabetical order
+revenue_by_product = {}
+with open(sales_path, newline="", encoding="utf-8") as sales_file:
+    reader = csv.DictReader(sales_file)
+    for row in reader:
+        product = row["product"]
+        order_total = Decimal(row["price"]) * int(row["quantity"])
+        revenue_by_product[product] = revenue_by_product.get(product, 0) + order_total
+
+for product in sorted(revenue_by_product):
+    print(f"{product}: ${revenue_by_product[product]:.2f}")
+
+# Exercise 8: Append one timestamped entry per run
+timestamp = datetime.now().astimezone().isoformat(sep=" ", timespec="milliseconds")
+with open("data/run_log.txt", "a", encoding="utf-8") as log_file:
+    log_file.write(f"{timestamp} | Total revenue: ${total_revenue:.2f}\n")
