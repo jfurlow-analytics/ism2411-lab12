@@ -19,3 +19,25 @@ with open(sales_path, newline="", encoding="utf-8") as sales_file:
     reader = csv.reader(sales_file)
     for row in reader:
         print(row)
+
+# Exercise 3: Print the header separately
+with open(sales_path, newline="", encoding="utf-8") as sales_file:
+    reader = csv.reader(sales_file)
+    header = next(reader)
+    print(header)
+    raw_orders = list(reader)
+    for row in raw_orders:
+        print(row)
+
+# Exercise 4: Compute each order total and the overall revenue
+orders = []
+total_revenue = Decimal("0.00")
+for product, price_text, quantity_text in raw_orders:
+    price = Decimal(price_text)
+    quantity = int(quantity_text)
+    order_total = price * quantity
+    total_revenue += order_total
+    orders.append((product, price, quantity, order_total))
+    print(f"{product}: {quantity} units × ${price:.2f} = ${order_total:.2f}")
+
+print(f"Total revenue: ${total_revenue:.2f}")
